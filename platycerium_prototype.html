@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111914">
+<title>PLATYCERIUM | The Fern Archive</title>
+<style>
+:root{--bg:#111914;--panel:#1b2820;--panel2:#223127;--line:#39483b;--text:#eee8d9;--muted:#a8b2a4;--gold:#c9b17d;--gold2:#e0cfaa;--green:#72876d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;letter-spacing:.02em}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:88px}
+header{padding:25px 20px 16px;background:linear-gradient(145deg,#1b2a20,#111914 72%);border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:.13em;color:var(--gold2)}.sub{font-size:9px;letter-spacing:.22em;color:#a99a77;margin-top:5px}
+.topline{display:flex;align-items:center;justify-content:space-between}.leafmark{font-size:25px;color:var(--gold)}
+main{padding:20px 16px 30px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:0 0 8px}h2{font-family:Georgia,serif;font-weight:500;font-size:21px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px;font-weight:600}
+p{color:var(--muted);line-height:1.65;font-size:13px;margin:6px 0 0}
+.hero{height:190px;border-radius:16px;overflow:hidden;position:relative;margin:18px 0;background:linear-gradient(130deg,#354c3a,#17241b 65%,#0d130f);display:flex;align-items:end;padding:18px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 30%,#9caa7b55,transparent 35%),linear-gradient(90deg,#0e1712aa,transparent)}
+.hero-copy{position:relative;z-index:1}.hero-title{font-family:Georgia,serif;font-size:24px;letter-spacing:.08em}.hero small{color:#d4c49d;letter-spacing:.16em;font-size:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-height:145px;text-align:left;color:var(--text);display:flex;flex-direction:column;justify-content:space-between}
+.tile .symbol{font-size:24px;color:var(--gold)}.tile strong{font-size:16px;font-weight:600}.tile small{font-size:9px;letter-spacing:.14em;color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.pill{border:1px solid #65765e;border-radius:99px;color:#c9d3c3;font-size:10px;padding:5px 9px}
+.plant-art{height:125px;border-radius:12px;background:radial-gradient(ellipse at 52% 35%,#80956d 0 5%,transparent 6%),radial-gradient(ellipse at 46% 50%,#617b5c 0 12%,transparent 13%),radial-gradient(ellipse at 58% 56%,#425c45 0 20%,transparent 21%),linear-gradient(145deg,#334938,#17241b);display:flex;align-items:end;padding:12px;color:#e9e0c9;font-family:Georgia,serif;font-size:12px;letter-spacing:.12em}
+.listitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.thumb{width:72px;height:72px;border-radius:10px;flex:none;background:linear-gradient(135deg,#526b4d,#1c2b20);display:grid;place-items:center;color:#d6c79f;font-size:25px}
+.btn{background:var(--gold);color:#172017;border:0;border-radius:10px;padding:11px 14px;font-weight:650;font-size:13px}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.ghost{background:transparent;color:var(--gold);padding:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#121b15f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{width:25%;border:0;background:none;color:#899689;font-size:9px;padding:5px 0}nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{color:var(--gold2)}
+input,textarea,select{width:100%;background:#111a14;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;margin:5px 0 12px;outline:none}textarea{min-height:90px;resize:vertical}label{font-size:11px;color:var(--muted)}
+.metric{background:#202e24;border-radius:10px;padding:12px}.metric b{display:block;color:var(--gold2);font-size:17px;margin-top:4px}.metric span{font-size:10px;color:var(--muted)}
+.notice{border-left:2px solid var(--gold);padding:9px 12px;background:#1c2820;color:var(--muted);font-size:12px;line-height:1.6;border-radius:0 8px 8px 0}
+.hidden{display:none!important}.back{color:var(--gold);border:0;background:none;padding:0 0 15px;font-size:12px}
+.photo-placeholder{height:135px;border-radius:12px;background:linear-gradient(135deg,#344b37,#18251c);display:grid;place-items:center;color:#d5c49a;font-size:12px;margin:8px 0}
+@media(min-width:600px){main{padding:28px}.hero{height:240px}.tile{min-height:165px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="topline"><div><div class="brand">PLATYCERIUM</div><div class="sub">THE FERN ARCHIVE</div></div><div class="leafmark">❧</div></div></header>
+<main id="screen"></main>
+<nav>
+<button data-page="home" class="active"><span>⌂</span>HOME</button>
+<button data-page="plants"><span>♧</span>COLLECTION</button>
+<button data-page="growth"><span>▧</span>GROWTH</button>
+<button data-page="care"><span>◌</span>CARE LOG</button>
+</nav>
+</div>
+<script>
+const screen=document.getElementById('screen');
+let page='home', selectedPlant='ビカクシダ';
+let plants=JSON.parse(localStorage.getItem('pla-plants')||'null')||[{name:'ビカクシダ',variety:'Willinckii',purchase:'',price:'',memo:'メインの育成株'}];
+let entries=JSON.parse(localStorage.getItem('pla-entries')||'[]');
+let cares=JSON.parse(localStorage.getItem('pla-cares')||'[]');
+let diaries=JSON.parse(localStorage.getItem('pla-diaries')||'[]');
+function save(){localStorage.setItem('pla-plants',JSON.stringify(plants));localStorage.setItem('pla-entries',JSON.stringify(entries));localStorage.setItem('pla-cares',JSON.stringify(cares));localStorage.setItem('pla-diaries',JSON.stringify(diaries))}
+function go(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0)}
+function title(k,t,desc=''){return `<div class="eyebrow">${k}</div><h1>${t}</h1>${desc?`<p>${desc}</p>`:''}`}
+function plantCard(p){return `<div class="card"><div class="row"><div class="thumb">♧</div><div class="grow"><h3>${esc(p.name)}</h3><p>${esc(p.variety||'品種未登録')}</p><span class="pill">成長記録 ${entries.filter(e=>e.plant===p.name).length}件</span></div><button class="btn secondary" onclick="openPlant('${esc(p.name)}')">詳細</button></div></div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let html='';
+if(page==='home'){html=`
+${title('PERSONAL PLANT ARCHIVE','ビカクシダと、暮らす。','育てる時間も、変化のひとつひとつも。')}
+<div class="hero"><div class="hero-copy"><small>PLATYCERIUM COLLECTION</small><div class="hero-title">THE FERN ARCHIVE</div><small>GROW · OBSERVE · RECORD</small></div></div>
+<div class="grid">
+<button class="tile" onclick="go('plants')"><span class="symbol">♧</span><strong>成長管理</strong><small>GROWTH MANAGEMENT →</small></button>
+<button class="tile" onclick="go('encyclopedia')"><span class="symbol">▤</span><strong>ビカクシダ図鑑</strong><small>ENCYCLOPEDIA · COMING SOON</small></button>
+</div>
+<div class="card"><div class="row between"><div><div class="eyebrow">MY COLLECTION</div><h2>${plants.length} <span style="font-size:13px;color:var(--muted)">個体登録</span></h2></div><button class="btn secondary" onclick="go('plants')">一覧を見る</button></div></div>
+<div class="notice">このアプリは個人用の記録帳です。写真や記録の保存機能は、ブラウザ内の保存領域を使用する試作版です。大切なデータは定期的にバックアップしてください。</div>`}
+else if(page==='plants'){html=`<button class="back" onclick="go('home')">← HOME</button>${title('GROWTH MANAGEMENT','個体一覧','育成しているビカクシダを管理します。')}<div class="actions"><button class="btn" onclick="showForm('plant')">＋ 個体を追加</button></div>${plants.map(plantCard).join('')||'<p>まだ個体が登録されていません。</p>'}`}
+else if(page==='detail'){let p=plants.find(x=>x.name===selectedPlant)||plants[0]||{name:selectedPlant};let n=entries.filter(e=>e.plant===selectedPlant);html=`<button class="back" onclick="go('plants')">← 個体一覧</button>${title('PLANT PROFILE',esc(p.name),esc(p.variety||'品種未登録'))}<div class="plant-art">PLATYCERIUM · SPECIMEN</div><div class="grid"><div class="metric"><span>品種</span><b>${esc(p.variety||'未登録')}</b></div><div class="metric"><span>購入日</span><b>${esc(p.purchase||'未登録')}</b></div><div class="metric"><span>購入価格</span><b>${p.price?esc(p.price)+'円':'未登録'}</b></div><div class="metric"><span>成長記録</span><b>${n.length}件</b></div></div><div class="actions"><button class="btn" onclick="showForm('growth')">＋ 成長写真を記録</button><button class="btn secondary" onclick="showForm('diary')">日記を書く</button><button class="btn secondary" onclick="showForm('plantEdit')">プロフィール編集</button></div><div class="card"><h2>成長アルバム</h2>${n.map(e=>`<div class="listitem"><div class="thumb">▧</div><div class="grow"><b>${esc(e.date)}</b><p>${esc(e.note)}</p></div></div>`).join('')||'<p>成長記録はまだありません。</p>'}</div><div class="card"><h2>観察日記</h2>${diaries.filter(d=>d.plant===selectedPlant).map(d=>`<p><b>${esc(d.date)}</b> · ${esc(d.text)}</p>`).join('')||'<p>日記はまだありません。</p>'}</div>`}
+else if(page==='growth'){html=`${title('GROWTH JOURNAL','成長アルバム','写真と観察メモを時系列で振り返ります。')}<div class="actions"><button class="btn" onclick="showForm('growth')">＋ 成長記録を追加</button><button class="btn secondary" onclick="go('compare')">写真を比較</button></div>${entries.map(e=>`<div class="card"><div class="row between"><b>${esc(e.plant)}</b><span class="pill">${esc(e.date)}</span></div><div class="photo-placeholder">写真 ${e.photo?'登録済み':'未登録'}</div><p>${esc(e.note)}</p></div>`).join('')||'<div class="card"><p>まだ成長記録がありません。個体を選んで最初の記録を追加しましょう。</p></div>'}`}
+else if(page==='compare'){html=`<button class="back" onclick="go('growth')">← 成長アルバム</button>${title('PHOTO COMPARISON','写真を比較','過去と現在の姿を並べて確認する画面です。')}<div class="grid"><div class="photo-placeholder">BEFORE</div><div class="photo-placeholder">AFTER</div></div><div class="notice">写真比較機能は画面の枠組みのみです。写真の選択・並列表示は今後実装します。</div>`}
+else if(page==='care'){html=`${title('CARE HISTORY','育成履歴','水やり・肥料・植え替えなどの作業を記録します。')}<div class="actions"><button class="btn" onclick="showForm('care')">＋ 作業を記録</button></div>${cares.map(c=>`<div class="card"><div class="row between"><b>${esc(c.kind)} · ${esc(c.plant)}</b><span class="pill">${esc(c.date)}</span></div><p>${esc(c.note)}</p></div>`).join('')||'<div class="card"><p>育成履歴はまだありません。</p></div>'}`}
+else if(page==='diary'){html=`<button class="back" onclick="go('detail')">← 個体プロフィール</button>${title('FIELD NOTES','観察日記','日々の気づきや変化を自由に残します。')}<button class="btn" onclick="showForm('diary')">＋ 日記を書く</button>${diaries.map(d=>`<div class="card"><b>${esc(d.plant)} · ${esc(d.date)}</b><p>${esc(d.text)}</p></div>`).join('')}`}
+else if(page==='encyclopedia'){html=`<button class="back" onclick="go('home')">← HOME</button>${title('PLATYCERIUM ENCYCLOPEDIA','ビカクシダ図鑑','品種の特徴や原産地を調べるための図鑑機能です。')}<div class="plant-art">THE WORLD OF PLATYCERIUM</div><div class="notice">図鑑機能は今後追加予定です。品種データ、原産地、胞子葉・貯水葉の特徴、写真資料などを収録できる設計にします。</div>`}
+else if(page==='settings'){html=`${title('DATA MANAGEMENT','データ管理','記録のバックアップと復元を行います。')}<div class="card"><h3>バックアップ</h3><p>植物情報と記録をJSONファイルとして書き出します。</p><button class="btn" onclick="backup()">バックアップを書き出す</button></div><div class="card"><h3>復元</h3><p>以前書き出したバックアップを読み込みます。</p><input type="file" id="restoreFile" accept=".json"><button class="btn secondary" onclick="restore()">復元する</button></div>`}
+screen.innerHTML=html+`<div style="height:20px"></div><button class="btn ghost" onclick="go('settings')">⚙ データ管理・設定</button>`;
+}
+function openPlant(n){selectedPlant=n;go('detail')}
+function showForm(kind){
+let fields='';
+if(kind==='plant'||kind==='plantEdit'){let p=plants.find(x=>x.name===selectedPlant)||{};fields=`<label>個体名<input id="f-name" value="${esc(kind==='plant'?'':p.name||'')}" placeholder="例：ウィリンキー #01"></label><label>品種<input id="f-variety" value="${esc(p.variety||'')}" placeholder="例：Willinckii"></label><label>購入日<input id="f-purchase" type="date" value="${esc(p.purchase||'')}"></label><label>購入価格（円）<input id="f-price" type="number" value="${esc(p.price||'')}"></label><label>メモ<textarea id="f-memo">${esc(p.memo||'')}</textarea></label>`}
+if(kind==='growth'){fields=`<label>個体<select id="f-plant">${plants.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>記録日<input id="f-date" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label>写真<input id="f-photo" type="file" accept="image/*"></label><label>観察メモ<textarea id="f-note" placeholder="葉の展開、成長点の様子など"></textarea></label>`}
+if(kind==='care'){fields=`<label>個体<select id="f-plant">${plants.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>作業内容<select id="f-kind"><option>水やり</option><option>肥料</option><option>植え替え</option><option>その他</option></select></label><label>日付<input id="f-date" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label>メモ<textarea id="f-note"></textarea></label>`}
+if(kind==='diary'){fields=`<label>個体<select id="f-plant">${plants.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>日付<input id="f-date" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label>観察日記<textarea id="f-note" placeholder="今日気づいたことを記録"></textarea></label>`}
+screen.innerHTML=`<button class="back" onclick="render()">← 戻る</button>${title('NEW RECORD',kind==='plant'?'個体を追加':kind==='plantEdit'?'プロフィール編集':kind==='growth'?'成長記録':kind==='care'?'育成作業':'観察日記')}<div class="card">${fields}<div class="actions"><button class="btn" onclick="submitForm('${kind}')">保存する</button><button class="btn secondary" onclick="render()">キャンセル</button></div></div>`;
+}
+function submitForm(kind){const val=id=>document.getElementById(id)?.value||'';
+if(kind==='plant'||kind==='plantEdit'){let p={name:val('f-name').trim(),variety:val('f-variety'),purchase:val('f-purchase'),price:val('f-price'),memo:val('f-memo')};if(!p.name){alert('個体名を入力してください');return}if(kind==='plantEdit'){let i=plants.findIndex(x=>x.name===selectedPlant);if(i>=0)plants[i]=p}else plants.push(p);selectedPlant=p.name;save();go('detail');return}
+if(kind==='growth'){entries.unshift({plant:val('f-plant'),date:val('f-date'),note:val('f-note'),photo:!!document.getElementById('f-photo')?.files.length})}
+if(kind==='care'){cares.unshift({plant:val('f-plant'),kind:val('f-kind'),date:val('f-date'),note:val('f-note')})}
+if(kind==='diary'){diaries.unshift({plant:val('f-plant'),date:val('f-date'),text:val('f-note')})}
+save();go(kind==='growth'?'growth':kind==='care'?'care':'detail')}
+function backup(){let blob=new Blob([JSON.stringify({plants,entries,cares,diaries},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='platycerium-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=document.getElementById('restoreFile').files[0];if(!f){alert('バックアップファイルを選択してください');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);plants=d.plants||[];entries=d.entries||[];cares=d.cares||[];diaries=d.diaries||[];save();alert('復元しました');go('home')}catch(e){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+render();
+</script>
+</body></html>
